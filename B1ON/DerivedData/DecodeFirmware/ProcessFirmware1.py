@@ -1,5 +1,6 @@
 import sys
 import json
+import re
 
 def check(zdlData):
     x = zdlData[64:64 + 8]
@@ -94,6 +95,7 @@ if __name__ == "__main__":
             # and we need at least 8 bytes left to read pattern
             rawX = f.read()
         ZDL=bytearray()
+        findElf =  b'\x7f\x45\x4c\x46'
         # note the loop variable is updated in the loop!
         for i in range(len(rawX) - 8):
             if (rawX[i  ] == 0x00 and
@@ -142,5 +144,20 @@ if __name__ == "__main__":
                     g = open(fxnamefile, "wb")
                     g.write(ZDL)
                     g.close()
+                    # Finished with this ZDL
+                    # Can we extract out the ELF? Sure
+                    result = re.split(findELF, ZDL)
+                    if len(result) != 2:
+                        print("Did not find elf!")
+                    else:
+                        theElf = bytearray()
+                        theElf.append(findElf)
+                        theElf.append(result[1])
+                        fxelfname = fxnamefile.split(".")[0] + 'elf'
+                        g = open(fxelfname, "wb")
+                        g.write(theElf)
+                        g.close()
+                        
+                    # Create new ZDL and look again
                     ZDL=bytearray()
                     print("{}  {}".format(fxnamefile, blockCount))

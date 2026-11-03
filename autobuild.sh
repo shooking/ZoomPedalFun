@@ -1,4 +1,5 @@
-#!/bin/bash # Define variables
+#!/bin/bash
+# Define variables
 SRCDIR=./B1ON
 BINDIR=./B1ON
 CXX=g++

@@ -12,3 +12,6 @@ BMP
 
 ZD2
 	The raw FX	- necessary for injecting into other Zoom pedals.
+
+
+readelf useful for symbol tables etc.
